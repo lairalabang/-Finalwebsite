@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Confirmation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/app.css') }}">
+</head>
+<body class="site-body--glass" style="background: url('{{ url_for('static', filename='images/bg.jpg') }}') no-repeat center center fixed; background-size: cover;">
+
+    <div class="page-wrapper" style="max-width: 720px;">
+        <!-- Navbar -->
+        <div class="navbar">
+            <div class="brand">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="L'S Bags Logo">
+                <span>Order Complete</span>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('shop') }}">Shop</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h1>Order Confirmation</h1>
+            <p class="alert alert-success" style="margin:20px 0;">Thanks for your purchase! We will reach out soon.</p>
+
+            <div class="confirmation-box" style="border: 1px solid rgba(15,23,42,0.1); padding: 20px; margin: 20px 0; border-radius: 16px; background: var(--color-surface-alt);">
+                <p><strong>Product:</strong> {{ product.name }}</p>
+                <p><strong>Price:</strong> ₱{{ "%.2f"|format(product.price) }}</p>
+                <p><strong>Quantity:</strong> {{ quantity }}</p>
+                <p><strong>Total:</strong> ₱{{ "%.2f"|format(total) }}</p>
+                <p><strong>Payment Method:</strong> {{ payment }}</p>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px; display:flex; flex-wrap:wrap; gap:12px; justify-content:center;">
+                <a href="{{ url_for('my_orders') }}" class="btn btn-primary">View My Orders</a>
+                <a href="{{ url_for('shop') }}" class="btn btn-outline">Continue Shopping</a>
+                <a href="{{ url_for('home') }}" class="btn btn-outline">Go to Home</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+

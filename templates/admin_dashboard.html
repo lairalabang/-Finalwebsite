@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - L'S Bags</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles/app.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body class="site-body--glass" style="background: url('{{ url_for('static', filename='images/bg.jpg') }}') no-repeat center center fixed; background-size: cover;">
+
+  <div class="page-wrapper">
+    <!-- Navbar -->
+    <div class="navbar">
+      <div class="brand">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="L'S Bags Logo" class="logo">
+        <span>Admin Panel</span>
+      </div>
+      <div class="nav-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('shop') }}">Shop</a>
+        <a href="{{ url_for('my_orders') }}">My Orders</a>
+        <a href="{{ url_for('admin_dashboard') }}" class="nav-highlight">Admin</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <span>Admin: {{ session['username'] }}</span>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </div>
+    </div>
+
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+          <div class="alerts" style="max-width: 1200px; margin: 20px auto; padding: 15px;">
+              {% for category, msg in messages %}
+                  <p class="{{ category }}" style="padding: 10px; background: {% if category == 'success' %}#d4edda{% else %}#f8d7da{% endif %}; color: {% if category == 'success' %}#155724{% else %}#721c24{% endif %}; border-radius: 5px; margin: 5px 0;">{{ msg }}</p>
+              {% endfor %}
+          </div>
+      {% endif %}
+  {% endwith %}
+
+  <!-- Admin Dashboard Container -->
+  <div class="dashboard-container" style="max-width: 1400px; margin: 20px auto; padding: 30px; background: rgba(255,255,255,0.95); border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+    
+    <!-- Header -->
+    <div style="margin-bottom: 30px; border-bottom: 2px solid #e9ecef; padding-bottom: 20px;">
+      <h1 style="color: #343a40; margin: 0 0 10px 0; font-size: 32px;">Admin Dashboard</h1>
+      <p style="color: #6c757d; margin: 0;">Manage orders, view statistics, and monitor your store</p>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+      
+      <!-- Total Orders Card -->
+      <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+        <div style="font-size: 14px; opacity: 0.9; margin-bottom: 10px;">Total Orders</div>
+        <div style="font-size: 36px; font-weight: bold;">{{ total_orders }}</div>
+      </div>
+
+      <!-- Pending Orders Card -->
+      <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+        <div style="font-size: 14px; opacity: 0.9; margin-bottom: 10px;">Pending Orders</div>
+        <div style="font-size: 36px; font-weight: bold;">{{ pending_orders }}</div>
+      </div>
+
+      <!-- Approved Orders Card -->
+      <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+        <div style="font-size: 14px; opacity: 0.9; margin-bottom: 10px;">Approved Orders</div>
+        <div style="font-size: 36px; font-weight: bold;">{{ approved_orders }}</div>
+      </div>
+
+      <!-- Total Revenue Card -->
+      <div style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+        <div style="font-size: 14px; opacity: 0.9; margin-bottom: 10px;">Total Revenue</div>
+        <div style="font-size: 28px; font-weight: bold;">₱{{ "%.2f"|format(total_revenue) }}</div>
+      </div>
+
+      <!-- Total Users Card -->
+      <div style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+        <div style="font-size: 14px; opacity: 0.9; margin-bottom: 10px;">Total Users</div>
+        <div style="font-size: 36px; font-weight: bold;">{{ total_users }}</div>
+      </div>
+
+      <!-- Total Products Card -->
+      <div style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); color: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+        <div style="font-size: 14px; opacity: 0.9; margin-bottom: 10px;">Total Products</div>
+        <div style="font-size: 36px; font-weight: bold;">{{ total_products }}</div>
+      </div>
+
+    </div>
+
+    <!-- Pending Orders Alert -->
+    {% if pending_orders > 0 %}
+    <div style="background: #fff3cd; border: 2px solid #ffc107; padding: 20px; margin-bottom: 30px; border-radius: 8px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+      <h2 style="color: #856404; margin: 0; font-size: 20px;">You have {{ pending_orders }} Pending Order{% if pending_orders > 1 %}s{% endif %} to review!</h2>
+    </div>
+    {% endif %}
+
+    <!-- Orders Section Header -->
+    <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+      <h2 style="color: #343a40; margin: 0; font-size: 24px;">All Orders</h2>
+      <div style="display: flex; gap: 10px;">
+        <a href="{{ url_for('admin_dashboard') }}" style="padding: 8px 15px; background: #007bff; color: white; text-decoration: none; border-radius: 5px; font-size: 14px;">All Orders</a>
+        <a href="{{ url_for('admin_dashboard') }}?filter=pending" style="padding: 8px 15px; background: #ffc107; color: #856404; text-decoration: none; border-radius: 5px; font-size: 14px;">Pending Only</a>
+        <a href="{{ url_for('admin_dashboard') }}?filter=approved" style="padding: 8px 15px; background: #28a745; color: white; text-decoration: none; border-radius: 5px; font-size: 14px;">Approved Only</a>
+      </div>
+    </div>
+    
+    <!-- Orders Table -->
+    {% if orders %}
+    <div style="overflow-x: auto;">
+      <table border="0" cellpadding="12" style="width: 100%; border-collapse: collapse; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+        <thead>
+          <tr style="background: #343a40; color: white;">
+            <th style="text-align: left; padding: 15px; font-weight: 600;">Order ID</th>
+            <th style="text-align: left; padding: 15px; font-weight: 600;">Customer</th>
+            <th style="text-align: left; padding: 15px; font-weight: 600;">Product</th>
+            <th style="text-align: center; padding: 15px; font-weight: 600;">Quantity</th>
+            <th style="text-align: right; padding: 15px; font-weight: 600;">Total Price</th>
+            <th style="text-align: center; padding: 15px; font-weight: 600;">Payment</th>
+            <th style="text-align: center; padding: 15px; font-weight: 600;">Status</th>
+            <th style="text-align: center; padding: 15px; font-weight: 600;">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in orders %}
+          <tr style="{% if order.status == 'Pending' %}background-color: #fff3cd;{% else %}background-color: #f8f9fa;{% endif %} border-bottom: 1px solid #dee2e6;">
+            <td style="padding: 15px; font-weight: bold; color: #495057;">#{{ order.id }}</td>
+            <td style="padding: 15px; color: #495057;">{{ order.username }}</td>
+            <td style="padding: 15px; color: #495057;">{{ order.product.name if order.product else 'N/A' }}</td>
+            <td style="padding: 15px; text-align: center; color: #495057;">{{ order.quantity }}</td>
+            <td style="padding: 15px; text-align: right; font-weight: bold; color: #28a745;">₱{{ "%.2f"|format(order.total_price) }}</td>
+            <td style="padding: 15px; text-align: center; color: #495057;">{{ order.payment_method }}</td>
+            <td style="padding: 15px; text-align: center;">
+              <span style="padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; 
+                {% if order.status == 'Pending' %}background-color: #ffc107; color: #856404;{% else %}background-color: #28a745; color: white;{% endif %}">
+                {{ order.status }}
+              </span>
+            </td>
+            <td style="padding: 15px; text-align: center;">
+              {% if order.status == 'Pending' %}
+              <a href="{{ url_for('approve_order', order_id=order.id) }}" 
+                 style="background: #28a745; color: white; padding: 8px 20px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold; transition: background 0.3s;"
+                 onmouseover="this.style.background='#218838'" 
+                 onmouseout="this.style.background='#28a745'">Approve</a>
+              {% else %}
+              <span style="color: #28a745; font-weight: bold;">✓ Approved</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div style="text-align: center; padding: 60px 20px; background: #f8f9fa; border-radius: 10px; margin-top: 20px;">
+      <p style="font-size: 18px; color: #6c757d; margin: 0;">No orders yet. Orders will appear here when customers place them.</p>
+    </div>
+    {% endif %}
+
+  </div>
+  </div>
+
+</body>
+</html>

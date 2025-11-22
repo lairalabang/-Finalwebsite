@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Cart - L'S Bags</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='cart.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body style="background: url('{{ url_for('static', filename='images/bg.jpg') }}') no-repeat center center fixed; background-size: cover;">
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('shop') }}">Shop</a>
+    <a href="{{ url_for('cart') }}" class="active">Cart</a>
+    <a href="{{ url_for('admin') }}">Admin</a>
+  </div>
+
+  <!-- Cart Section -->
+  <section class="cart">
+    <h1>Your Shopping Cart</h1>
+
+    {% if cart %}
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Item Name</th>
+        <th>Price</th>
+        <th>Action</th>
+      </tr>
+      {% for item in cart %}
+      <tr>
+        <td>{{ item.id }}</td>
+        <td>{{ item.name }}</td>
+        <td>₱{{ item.price }}</td>
+        <td>
+          <form action="{{ url_for('remove_from_cart', id=item.id) }}" method="post">
+            <button type="submit" class="remove-btn">Remove</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <div class="cart-footer">
+      <h3>Total: ₱{{ total }}</h3>
+      <form action="{{ url_for('place_order') }}" method="post">
+        <input type="hidden" name="total" value="{{ total }}">
+        <button type="submit" class="checkout-btn">Proceed to Checkout</button>
+      </form>
+    </div>
+
+    {% else %}
+    <p class="empty">Your cart is empty.</p>
+    {% endif %}
+  </section>
+
+</body>
+</html>

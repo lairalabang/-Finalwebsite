@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About Us - Elegant Bags</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='about.css') }}">
+
+</head>
+<body style="background: url('{{ url_for('static', filename='images/bg.jpg') }}') no-repeat center center fixed; background-size: cover;">
+<div class="nav">
+    <a href="{{ url_for('landing') }}">Home</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+    {% if session.get('username') %}
+        <a href="{{ url_for('home') }}">Dashboard</a>
+        <a href="{{ url_for('shop') }}">Shop</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+    {% endif %}
+  </div>
+
+  <div class="header">
+    <h1>About L'S Bags</h1>
+    <p>Timeless designs for modern lifestyles</p>
+  </div>
+
+  <div class="section">
+    <h2>Who We Are</h2>
+    <p>
+      We think a handbag makes a statement and is more than just an accessory.
+      Our goal is to design bags that are appropriate for every occasion by fusing style, functionality, and durability.
+      Every bag, from bold modern designs to traditional leather, is made with the modern, empowered person in mind.
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>Our Craft</h2>
+    <p>
+      Each Elegant Bag is meticulously made with high-quality materials and classic methods.
+      We collaborate with talented craftspeople to make sure every piece is not only aesthetically pleasing but also long-lasting.
+      Whether you're off to work, touring the world, or enjoying a night out, our bags are made to go wherever life takes you.
+    </p>
+  </div>
+
+  <footer>
+    &copy; 2025 L'S Bags. All rights reserved.
+  </footer>
+
+</body>
+</html>

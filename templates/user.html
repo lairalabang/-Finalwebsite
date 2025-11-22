@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Dashboard - Track Orders</title>
+ <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>My Orders</h1>
+  </header>
+
+  <div class="container">
+    <table id="userOrders">
+      <thead>
+        <tr><th>Items</th><th>Address</th><th>Contact</th><th>Status</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    const orders = JSON.parse(localStorage.getItem('orders')) || [];
+    const tbody = document.querySelector('#userOrders tbody');
+
+    orders.forEach(order => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${order.items.map(i => i.name).join(', ')}</td>
+        <td>${order.address}</td>
+        <td>${order.contact}</td>
+        <td>${order.status}</td>
+      `;
+      tbody.appendChild(row);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>L'S Bags - Quality Fashion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/app.css') }}">
+</head>
+<body class="site-body--glass" style="background: url('{{ url_for('static', filename='images/bg.jpg') }}') no-repeat center center fixed; background-size: cover;">
+
+  <div class="page-wrapper">
+    <!-- NAVIGATION -->
+    <div class="navbar">
+      <div class="brand">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="L'S Bags Logo">
+        <span>L'S Bags</span>
+      </div>
+      <div class="nav-links">
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('register') }}" class="nav-highlight">Create Account</a>
+        <a href="{{ url_for('login') }}">Login</a>
+      </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div>
+        <h1>Elevate Every Outfit</h1>
+        <p>Luxury handbags designed for modern lifestyles. Join L'S Bags to access curated drops, limited editions, and exclusive perks.</p>
+        <div class="hero-actions">
+          <a href="{{ url_for('register') }}" class="btn btn-primary">Get Started</a>
+          <a href="{{ url_for('login') }}" class="btn btn-outline">Sign In</a>
+        </div>
+      </div>
+      <div>
+        <img src="{{ url_for('static', filename='images/pink.jpg') }}" alt="Signature Bag" style="width:100%; border-radius:24px; box-shadow:var(--shadow-soft); object-fit:cover;">
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>&copy; 2025 L'S Bags. All Rights Reserved.</p>
+      <div style="margin-top:8px;">
+        <a href="#terms">Terms & Conditions</a> ·
+        <a href="#privacy">Privacy Policy</a>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>

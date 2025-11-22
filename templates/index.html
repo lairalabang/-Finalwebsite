@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>L'S Bags - Quality Fashion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+</head>
+<body style="background: url('../static/images/bg.jpg') no-repeat center center fixed; background-size: cover;">
+
+  <div class="navbar" style="text-align: center;">
+    <div class="brand" style="display: inline-block; text-align: center;">
+      <img src="../static/images/logo.png" alt="L'S Bags Logo" style="display: block; margin: 0 auto;">
+      <h1 style="margin: 10px 0;">L'S Bags</h1>
+    </div>
+    <nav style="margin-top: 10px;">
+      <a href="register.html" id="signInLink">Sign In</a>
+      <a href="login.html" id="logInLink">Log In</a>
+      <a href="home.html" id="homeLink" style="display: none;">Home</a>
+      <a href="shop.html" id="shopLink" style="display: none;">Shop</a>
+      <a href="contact.html">Contact</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+
+  <div class="hero">
+    <div class="hero-content" style="text-align: center;">
+      <h2>Discover Elegance</h2>
+      <p>Find the perfect bag for any occasion.</p>
+    </div>
+  </div>
+
+  <div class="footer" style="text-align: center;">
+    <p>&copy; 2025 L'S Bags. All Rights Reserved.</p>
+    <a href="#terms">Terms & Conditions</a>
+    <a href="#privacy">Privacy Policy</a>
+  </div>
+
+  <script>
+    // Show Home and Shop only if user is logged in
+    window.addEventListener('DOMContentLoaded', () => {
+      const loggedIn = localStorage.getItem('loggedIn');
+      if (loggedIn === 'true') {
+        document.getElementById('homeLink').style.display = 'inline';
+        document.getElementById('shopLink').style.display = 'inline';
+        document.getElementById('signInLink').style.display = 'none';
+        document.getElementById('logInLink').style.display = 'none';
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout - {{ product.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/app.css') }}">
+</head>
+<body class="site-body--glass" style="background: url('{{ url_for('static', filename='images/bg.jpg') }}') no-repeat center center fixed; background-size: cover;">
+
+    <div class="page-wrapper" style="max-width: 800px;">
+        <!-- Navbar -->
+        <div class="navbar">
+            <div class="brand">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="L'S Bags Logo">
+                <span>Checkout</span>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('shop') }}">Shop</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h1 style="margin-bottom: 20px;">Review & Confirm</h1>
+
+            <div style="display:flex; gap:20px; flex-wrap:wrap; margin-bottom:20px;">
+                <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}" style="width:220px; border-radius:20px; box-shadow:var(--shadow-soft); object-fit:cover;">
+                <div>
+                    <p><strong>Product:</strong> {{ product.name }}</p>
+                    <p><strong>Price:</strong> ₱{{ "%.2f"|format(product.price) }}</p>
+                    <p><strong>Quantity:</strong> {{ quantity }}</p>
+                    <p><strong>Total:</strong> ₱{{ "%.2f"|format(total) }}</p>
+                </div>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div>
+                        {% for category, msg in messages %}
+                            <p class="alert alert-{{ category }}">{{ msg }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('confirm_order', product_id=product.id) }}" method="POST">
+                <input type="hidden" name="quantity" value="{{ quantity }}">
+                <label for="payment">Payment Method</label>
+                <select name="payment" id="payment" required>
+                    <option value="">Select Payment</option>
+                    <option value="Cash" {% if payment == 'Cash' %}selected{% endif %}>Cash on Delivery</option>
+                    <option value="GCash" {% if payment == 'GCash' %}selected{% endif %}>GCash</option>
+                    <option value="Bank" {% if payment == 'Bank' %}selected{% endif %}>Bank Transfer</option>
+                </select>
+
+                <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;">
+                    <button type="submit" class="btn btn-primary">Confirm Order</button>
+                    <a href="{{ url_for('order', product_id=product.id) }}" class="btn btn-outline">Back</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

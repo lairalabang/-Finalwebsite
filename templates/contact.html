@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Contacts</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='contact.css') }}">
+</head>
+<body style="background: url('{{ url_for('static', filename='images/bg.jpg') }}') no-repeat center center fixed; background-size: cover;">
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="nav-center">
+            <span class="logo">L'S Bags - Contact</span>
+            <a href="{{ url_for('landing') }}"><i class="fa fa-home"></i> Home</a>
+            <a href="{{ url_for('about') }}">About</a>
+            {% if session.get('username') %}
+                <a href="{{ url_for('home') }}">Dashboard</a>
+                <a href="{{ url_for('shop') }}">Shop</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
+            {% endif %}
+        </div>
+    </div>
+
+
+
+    <!-- Contact Cards -->
+    <div class="contact-card">
+        <h2>Lairajane</h2>
+        <p><i class="fa fa-envelope"></i> layhajah@gmail.com</p>
+        <p><i class="fa fa-phone"></i> (09) 456-7890</p>
+    </div>
+
+    <div class="contact-card">
+        <h2>Lairajanelabang</h2>
+        <p><i class="fa fa-envelope"></i> jane@gmail.com</p>
+        <p><i class="fa fa-phone"></i> (09) 654-3210</p>
+    </div>
+
+    <div class="contact-card">
+        <h2>Lairalabang</h2>
+        <p><i class="fa fa-envelope"></i> labang@gmail.com</p>
+        <p><i class="fa fa-phone"></i> (09) 123-4567</p>
+    </div>
+
+    <!-- Footer -->
+    <footer>&copy; 2025 L'S Bags. All Rights Reserved.</footer>
+
+</body>
+</html>

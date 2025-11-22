@@ -1,0 +1,59 @@
+body {
+    font-family: Arial, sans-serif;
+    background: url('../images/bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    padding: 20px;
+    color: #333;
+}
+
+.checkout-container {
+    width: 600px;
+    margin: auto;
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.checkout-container img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.checkout-title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.checkout-info h2 {
+    margin-top: 10px;
+}
+
+.checkout-info p {
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+#payment {
+    padding: 8px;
+    font-size: 16px;
+    width: 100%;
+}
+
+.btn-confirm {
+    background: #ff0077;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.btn-confirm:hover {
+    background: #cc0061;
+}
